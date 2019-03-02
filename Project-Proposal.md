@@ -16,41 +16,70 @@ We wanted to create enLIVEN because we felt that it would be a fun and inviting 
 
 ## Database Schema
 #### Users
-#### Sessions
+    CREATE TABLE IF NOT EXISTS users (
+        id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        email varchar(255) NOT NULL UNIQUE,
+        username varchar(255) NOT NULL UNIQUE,
+        passhash binary(60) NOT NULL
+    );
+#### Collaborators
+    CREATE TABLE IF NOT EXISTS collaborators (
+        userid INT NOT NULL,
+        playlistid INT NOT NULL,
+        PRIMARY KEY (userid, playlistid),
+        FOREIGN KEY (userid) REFERENCES users(id),
+        FOREIGN KEY (playlistid) REFERENCES playlists(id)
+    );
 #### Playlists
+    CREATE TABLE IF NOT EXISTS playlists (
+        id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        description VARCHAR(255),
+        creatorid INT NOT NULL,
+        FOREIGN KEY (creatorid) REFERENCES users(id)
+    );
+#### Videos
+    CREATE TABLE IF NOT EXISTS videos (
+        id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        playlistid INT NOT NULL,
+        videoid varchar(255) NOT NULL,
+        userid INT NOT NULL,
+        FOREIGN KEY (playlistid) REFERENCES playlists(id),
+        FOREIGN KEY (userid) REFERENCES users(id)
+    );
 
 ## API Reference
-**GET /v1/playlists**
+**GET /v1/playlists**  
 Gets a list of all public playlists, as an array of playlist objects. User doesn’t have to be logged in to perform this action.
 * 200: Successfully retrieved playlists.
 * 500: Internal server error. 
 
-**POST /v1/playlists**
+**POST /v1/playlists**  
 Creates a new playlist with a unique id, and responds with the newly created playlist.
 * 201: Successfully created playlist.
 * 401: No valid user present in the X-User header.
 * 415: Content-Type not application/json.
 * 500: internal server error.
 
-**GET /v1/playlists?search={query}**
+**GET /v1/playlists?search={query}**  
 Returns a list of playlists that match the query, searched against playlist titles.
 * 200: Successfully retrieved playlists.
 * 500: Internal server error.
 
-**GET /v1/playlists/mine**
+**GET /v1/playlists/mine**  
 Gets a list of playlists that the user (included in the X-User header) has created and followed/liked. 
 * 200: Successfully retrieved playlists.
 * 401: No valid user present in the X-User header
 * 500: Internal server error. 
 
-**GET /v1/songs?search={query}**
+**GET /v1/songs?search={query}**  
 Gets a list of 10 songs that best match the query by sending request to the Youtube API. 
 * 200: Successfully retrieved songs.
 * 401: No valid user present in the X-User header.
 * 404: No results found from Youtube.
 * 500: Internal server error. 
 
-**GET /v1/playlists/{id}**
+**GET /v1/playlists/{id}**  
 Gets the playlist with the given ID and responds with it.
 * 200: Successfully retrieved playlist.
 * 401: No valid user present in the X-User header.
@@ -58,7 +87,7 @@ Gets the playlist with the given ID and responds with it.
 * 403: Not authorized to view playlist.
 * 500: internal server error.
 
-**POST /v1/playlists/{id}**
+**POST /v1/playlists/{id}**  
 Adds song to the playlist given in id. The Content-Type header must be `application/json`. The request body is a json object with the field `song`. To be a valid `song`, it must be a valid youtube videoID.
 * 201: Successfully added song to playlist.
 * 401: No valid user present in the X-User header.
@@ -68,8 +97,8 @@ Adds song to the playlist given in id. The Content-Type header must be `applicat
 * 415: Content-Type not application/json.
 * 500: internal server error.
 
-**PATCH /v1/playlists/{id}**
-Updates the playlist with the given id and given updated playlist as response. The request body should be of type `application/json`, with a ‘name` field containing the new title of playlist, and/or `description`.
+**PATCH /v1/playlists/{id}**  
+Updates the playlist with the given id and given updated playlist as response. The request body should be of type `application/json`, with a `name` field containing the new title of playlist, and/or `description`.
 * 201: Successfully updated playlist.
 * 401: No valid user present in the X-User header.
 * 404: Playlist with ID does not exist.
@@ -77,7 +106,7 @@ Updates the playlist with the given id and given updated playlist as response. T
 * 415: Content-Type not application/json.
 * 500: internal server error.
 
-**DELETE /v1/playlists/{id}**
+**DELETE /v1/playlists/{id}**  
 Delete playlist specified by the id. Only playlist creators are allowed to delete the playlist.
 * 200: Successfully deleted playlist.
 * 401: No valid user present in the X-User header.
@@ -85,7 +114,7 @@ Delete playlist specified by the id. Only playlist creators are allowed to delet
 * 404: Playlist with ID does not exist.
 * 500: Internal server error. 
 
-**GET /v1/playlists/{id}/users**
+**GET /v1/playlists/{id}/users**  
 Gets a list of user profile that are collaborators on the playlist. 
 * 200: Successfully retrieved collaborators.
 * 401: No valid user present in the X-User header.
@@ -93,7 +122,7 @@ Gets a list of user profile that are collaborators on the playlist.
 * 403: Not authorized to view playlist/members.
 * 500: Internal server error.
 
-**POST /v1/playlists/{id}/users**
+**POST /v1/playlists/{id}/users**  
 Adds user specified in json object field `id` as a collaborator on the playlist. 
 * 200: Successfully added collaborator.
 * 401: No valid user present in the X-User header. 
@@ -102,21 +131,21 @@ Adds user specified in json object field `id` as a collaborator on the playlist.
 * 415: Content-Type not application/json.
 * 500: Internal server error.
 
-**POST /v1/users**
+**POST /v1/users**  
 Creates a new user account. The Content-Type header must be `application/json`. The request body is a json object with the new user's `email`, `password`, `passwordConf`, and `username`. To be a valid new user, password and passwordConf must match, email must not be taken by another user, and username must also. A copy of the created user is sent as a response.
 * 201: Successfully created user.
 * 400: The request body is not a valid user.
 * 415: Content-Type not application/json.
 * 500: Internal server error.
 
-**GET /v1/users/{id}**
+**GET /v1/users/{id}**  
 Gets a the user with the given id, or gets the currently logged in user if id is `me`. The user must be logged in to perform this action. A copy of the given user is sent as a response.
 * 200: Successfully retrieved user.
 * 400: The id parameter is not a valid user ID.
 * 401: The user is not logged in.
 * 500: Internal server error.
 
-**PATCH /v1/users/{id}**
+**PATCH /v1/users/{id}**  
 Updates the display name of the user with the given id, or the currently logged in user if id is `me`. The Content-Type header must be `application/json`. The request body is a json object with the user's new username. The user must be logged in to perform this action, and can only perform it on themselves. A copy of the updated user is sent as a response.
 * 200: Successfully edited user.
 * 400: The id parameter is not a valid user ID, or the provided updates are not valid.
@@ -124,7 +153,8 @@ Updates the display name of the user with the given id, or the currently logged 
 * 403: Not authorized.
 * 415: Content-Type not application/json.
 * 500: Internal server error.
-POST /v1/sessions/{id}
+
+**POST /v1/sessions/{id}**  
 Creates a new user session. The Content-Type header must be `application/json`. The request body is a json object, that has email and password if a registered user is logged in.
 * 201: Successfully created session.
 * 400: The request body is not valid.
@@ -132,7 +162,7 @@ Creates a new user session. The Content-Type header must be `application/json`. 
 * 415: Content-Type not application/json.
 * 500: Internal server error.
 
-**DELETE /v1/sessions/{id}**
+**DELETE /v1/sessions/{id}**  
 Ends a user session. The session ID must be mine. 
 * 200: Successfully ended session.
 * 403: The user is attempting to end another user's session.
