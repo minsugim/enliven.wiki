@@ -1,5 +1,4 @@
-# enliven
-
+enliven
 # INFO 441 Final Project Proposal
 
 ## Why & What
@@ -7,34 +6,28 @@ Friends and communities often want to create collaborative playlists for genres,
 
 We wanted to create enLIVEN because we felt that it would be a fun and inviting way to bring people who share the same music taste together. Furthermore, music can often be enhanced through visual media, whether it be through music videos or live performances. We felt that this would be a great way to bring visual musical experiences to our audience.
 
-# Architecture
-***
+## Architecture
 
-# User Stories
-***
+## User Stories
 
-# Client
-***
+## Client
 
-# Distribution of Work
-***
+## Distribution of Work
 
-Database Schema
-***
-### Users
-### Sessions
-### Playlists
+##Database Schema
+#### Users
+#### Sessions
+#### Playlists
 
-# API Reference
-***
-### GET /v1/playlists
-### POST /v1/playlists
-### GET /v1/playlists:id
-### PATCH /v1/playlists:id
+## API Reference
+#### GET /v1/playlists
+#### POST /v1/playlists
+#### GET /v1/playlists:id
+#### PATCH /v1/playlists:id
 
-### POST /v1/users
-### GET /v1/users:id
-### PATCH /v1/users:id
+#### POST /v1/users
+#### GET /v1/users:id
+#### PATCH /v1/users:id
 
-### POST /v1/sessions:id
-### DELETE /v1/sessions:id
+#### POST /v1/sessions:id
+#### DELETE /v1/sessions:id
