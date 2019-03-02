@@ -14,7 +14,7 @@ We wanted to create enLIVEN because we felt that it would be a fun and inviting 
 
 ## Distribution of Work
 
-##Database Schema
+## Database Schema
 #### Users
 #### Sessions
 #### Playlists
