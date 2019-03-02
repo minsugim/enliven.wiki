@@ -18,9 +18,9 @@ We wanted to create enLIVEN because we felt that it would be a fun and inviting 
 #### Users
     CREATE TABLE IF NOT EXISTS users (
         id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        email varchar(255) NOT NULL UNIQUE,
-        username varchar(255) NOT NULL UNIQUE,
-        passhash binary(60) NOT NULL
+        email VARCHAR(255) NOT NULL UNIQUE,
+        username VARCHAR(255) NOT NULL UNIQUE,
+        passhash BINARY(60) NOT NULL
     );
 #### Sessions 
 Redis key-value store, associating session IDs with session stores, which include: session start time, user profile
