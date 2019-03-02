@@ -43,19 +43,21 @@ Redis key-value store, associating session IDs with session stores, which includ
 #### Videos
     CREATE TABLE IF NOT EXISTS videos (
         id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        videoid varchar(255) NOT NULL
+        videoid VARCHAR(255) NOT NULL,
+        title VARCHAR(255),
+        description VARCHAR(255)
     );
 
 #### Playlists_Videos
     CREATE TABLE IF NOT EXISTS playlists_videos (
-	id int not null auto_increment primary key,
-	playlistID int,
-	videoID int,
-	userID int,
-	Foreign key (playlistID) references Playlists(id),
-	Foreign key (videoID) references Video(id),
-	Foreign key (userID) references User(id),
-	timeAdded timestamp
+	id INT NOT NULL AUTO_INCREMENT primary key,
+	playlistID INT,
+	videoID INT,
+	userID INT,
+	FOREIGN KEY (playlistID) REFERENCES Playlists(id),
+	FOREIGN KEY (videoID) REFERENCES Video(id),
+	FOREIGN KEY (userID) REFERENCES User(id),
+	timeAdded TIMESTAMP
 );
 
 
