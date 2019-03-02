@@ -14,6 +14,13 @@ We wanted to create enLIVEN because we felt that it would be a fun and inviting 
 ## Client
 
 ## Distribution of Work
+| Area                     | Owner   |   |   |   |
+|--------------------------|---------|---|---|---|
+| Client                   | Vanessa |   |   |   |
+| API gateway              | Claire  |   |   |   |
+| Playlists Service        | Minsu   |   |   |   |
+| Users/Playlists Database | Vanessa |   |   |   |
+| Users/Sessions           | Claire  |   |   |   |
 
 ## Database Schema
 #### Users
