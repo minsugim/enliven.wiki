@@ -22,6 +22,8 @@ We wanted to create enLIVEN because we felt that it would be a fun and inviting 
         username varchar(255) NOT NULL UNIQUE,
         passhash binary(60) NOT NULL
     );
+#### Sessions 
+Redis key-value store, associating session IDs with session stores, which include: session start time, user profile
 #### Collaborators
     CREATE TABLE IF NOT EXISTS collaborators (
         userid INT NOT NULL,
