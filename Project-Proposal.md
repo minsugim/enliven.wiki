@@ -7,6 +7,7 @@ Friends and communities often want to create collaborative playlists for genres,
 We wanted to create enLIVEN because we felt that it would be a fun and inviting way to bring people who share the same music taste together. Furthermore, music can often be enhanced through visual media, whether it be through music videos or live performances. We felt that this would be a great way to bring visual musical experiences to our audience.
 
 ## Architecture
+![](https://imgur.com/a/7I6mMR4)
 
 ## User Stories
 
