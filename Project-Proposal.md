@@ -43,7 +43,7 @@ Redis key-value store, associating session IDs with session stores, which includ
 #### Videos
     CREATE TABLE IF NOT EXISTS videos (
         id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        videoid VARCHAR(255) NOT NULL,
+        videoID VARCHAR(255) NOT NULL,
         title VARCHAR(255),
         description VARCHAR(255)
     );
